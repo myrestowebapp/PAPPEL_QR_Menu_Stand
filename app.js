@@ -16,6 +16,16 @@ const DEFAULT_CONFIG = {
   ]
 };
 
+function formatPhone(phoneValue) {
+  if (Array.isArray(phoneValue)) {
+    return phoneValue
+      .map((num) => String(num || "").trim())
+      .filter(Boolean)
+      .join(", ");
+  }
+  return String(phoneValue || "").trim();
+}
+
 function formatCapacity(capacity) {
   if (capacity === undefined || capacity === null) return "";
   const text = String(capacity).trim();
@@ -75,7 +85,7 @@ function createStandElement(template, cfg, table) {
 
   const name = (cfg.restaurantName || "").trim() || DEFAULT_CONFIG.restaurantName;
   const location = (cfg.restaurantLocation || "").trim();
-  const phone = (cfg.restaurantPhone || "").trim();
+  const phone = formatPhone(cfg.restaurantPhone);
   const fssai = (cfg.fssaiNumber || "").trim();
   const scanText = (cfg.scanText || "").trim() || DEFAULT_CONFIG.scanText;
   const qrColor = (cfg.qrColor || "").trim() || DEFAULT_CONFIG.qrColor;

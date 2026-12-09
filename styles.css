@@ -65,7 +65,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 2.2mm;
-  padding: 8.5mm 12mm 1mm;
+  padding: 10.5mm 12mm 1mm;
   color: var(--ink-dark);
 }
 
@@ -311,13 +311,32 @@ body {
 }
 
 .footer-content {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--coffee) 0%, var(--coffee-deep) 100%);
-  padding: 2mm 10mm 14mm;
+  padding: 2mm 10mm 10.5mm;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2.4mm;
   color: var(--cream);
+}
+
+.footer-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-repeat: repeat;
+  background-size: 36mm 36mm;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%23f3c66a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 32h24M18 32a10 10 0 0 1 20 0M28 20v2'/%3E%3Cpath d='M76 22h14v9a7 7 0 0 1-14 0v-9zM90 24h3a3 3 0 0 1 0 6h-3M74 34h18M80 16c0 2 2 2 2 4M86 16c0 2 2 2 2 4'/%3E%3Cpath d='M25 76v18M22 76v5a3 3 0 0 0 6 0v-5M25 76v5M38 76c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM38 86v8'/%3E%3Cpath d='M78 92c0-10 8-16 16-16 0 8-6 16-16 16zM78 92l10-10'/%3E%3Ccircle cx='58' cy='58' r='1.5'/%3E%3C/svg%3E");
+}
+
+.footer-content > * {
+  position: relative;
+  z-index: 1;
 }
 
 .powered-row {

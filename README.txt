@@ -1,20 +1,8 @@
-PAPPEL QR Menu Stand (JSON-Driven Multi-Table A5 Posters)
+See README.md for full documentation and preview image (assets/stand-preview.jpg).
 
-1. Edit `stand-config.json`:
-   Common restaurant fields (shown on every stand):
-   - restaurantName: Restaurant display name
-   - restaurantLocation: Address / city
-   - restaurantPhone: Contact phone number
-   - fssaiNumber: FSSAI licence number
-   - restaurantLogo: Path or URL to the restaurant logo image
-   - qrColor: Hex color for QR code & center icon (default "#2a0d06")
-   - scanText: Banner text above QR (default "SCAN ME FOR MENU")
-
-   `tables` array (one A5 stand is generated per entry):
-   - diningArea: Dining area / floor name (e.g. "AC Dining")
-   - tableName: Table name or number (e.g. "Table 01")
-   - capacity: Seating / chair capacity (e.g. 4 -> displays "4 Seats")
-   - menuUrl: Table-specific QR URL
-
-2. Serve the folder over HTTP (or open on your platform) so `index.html` loads `stand-config.json`.
-3. Print to A5 portrait (`Ctrl+P` / `Cmd+P`) with Scale 100% and Background graphics enabled; each table prints on its own A5 page.
+Quick Summary:
+- Edit stand-config.json (for HTTP/platform) or stand-config.js (for direct file:// open).
+- Supports multiple/two phone numbers in restaurantPhone (string or array).
+- scanText is editable (defaults to "SCAN ME FOR MENU").
+- Add multiple tables in the `tables` array with diningArea, tableName, capacity (seats), and menuUrl.
+- Print to A5 portrait at 100% scale with Background graphics enabled.
