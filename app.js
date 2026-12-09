@@ -88,7 +88,14 @@ function createStandElement(template, cfg, table) {
   get("previewFssai").textContent = fssai ? "FSSAI Lic. No.: " + fssai : "";
   get("scanRibbon").textContent = scanText;
 
-  if (cfg.restaurantLogo) get("restaurantLogo").src = cfg.restaurantLogo;
+  if (cfg.restaurantLogo) {
+    const logoImg = get("restaurantLogo");
+    logoImg.onerror = () => {
+      logoImg.onerror = null;
+      logoImg.src = "assets/restaurant-logo-placeholder.svg";
+    };
+    logoImg.src = cfg.restaurantLogo;
+  }
   if (cfg.pappelLogo) get("pappelLogo").src = cfg.pappelLogo;
   if (cfg.myRestoLogo) get("myRestoLogo").src = cfg.myRestoLogo;
 
@@ -148,14 +155,18 @@ function renderAllStands(rawConfig) {
 }
 
 async function initStands() {
-  try {
-    const response = await fetch("stand-config.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Failed to load stand-config.json");
-    const data = await response.json();
-    renderAllStands(data);
-  } catch {
-    renderAllStands(DEFAULT_CONFIG);
+  if (window.location.protocol !== "file:") {
+    try {
+      const response = await fetch("stand-config.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Failed to load stand-config.json");
+      const data = await response.json();
+      renderAllStands(data);
+      return;
+    } catch {
+      // Fall through to window.STAND_CONFIG
+    }
   }
+  renderAllStands(window.STAND_CONFIG || DEFAULT_CONFIG);
 }
 
 window.addEventListener("load", initStands);
