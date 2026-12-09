@@ -3,7 +3,6 @@ const DEFAULT_CONFIG = {
   restaurantLocation: "Restaurant location / city",
   restaurantPhone: "+91 XXXXX XXXXX",
   fssaiNumber: "XXXXXXXXXXXXXX",
-  menuUrl: "https://pappel.myrestotoday.com/",
   restaurantLogo: "assets/restaurant-logo-placeholder.svg",
   qrColor: "#2a0d06",
   scanText: "SCAN ME FOR MENU",
@@ -123,7 +122,7 @@ function createStandElement(template, cfg, table) {
     sep2.style.display = tableName && capacityText ? "inline" : "none";
   }
 
-  const tableUrl = (table.menuUrl || cfg.menuUrl || "").trim();
+  const tableUrl = (table.menuUrl || "").trim();
   renderQr(poster, tableUrl, qrColor);
   return fragment;
 }

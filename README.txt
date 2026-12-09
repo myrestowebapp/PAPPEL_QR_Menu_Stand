@@ -6,7 +6,6 @@ PAPPEL QR Menu Stand (JSON-Driven Multi-Table A5 Posters)
    - restaurantLocation: Address / city
    - restaurantPhone: Contact phone number
    - fssaiNumber: FSSAI licence number
-   - menuUrl: Fallback menu URL if a table doesn't specify one
    - restaurantLogo: Path or URL to the restaurant logo image
    - qrColor: Hex color for QR code & center icon (default "#2a0d06")
    - scanText: Banner text above QR (default "SCAN ME FOR MENU")
