@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PAPPEL QR Menu Stand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- QRCode.js generates a real QR code from stand-config.json -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="preview-wrap" aria-label="A5 QR menu stand">
+    <article class="poster" id="poster">
+      <div class="frame"></div>
+
+      <div class="poster-main">
+        <header class="pappel-brand">
+          <img id="pappelLogo" class="pappel-logo" src="assets/pappel-logo.png" alt="PAPPEL logo">
+        </header>
+
+        <div class="restaurant-logo-box">
+          <img id="restaurantLogo" src="assets/restaurant-logo-placeholder.svg" alt="Restaurant logo">
+        </div>
+        <h2 id="previewName">YOUR RESTAURANT NAME</h2>
+        <div class="ornament"><span></span><b>✦</b><span></span></div>
+        <div class="restaurant-details">
+          <div id="previewLocation">Restaurant location / city</div>
+          <div id="previewPhone">Phone: +91 XXXXX XXXXX</div>
+          <div id="previewFssai">FSSAI Lic. No.: XXXXXXXXXXXXXX</div>
+        </div>
+
+        <div id="scanRibbon" class="scan-ribbon">SCAN ME FOR MENU</div>
+        <div class="qr-area">
+          <div class="qr-frame">
+            <div id="qrcode" aria-label="Generated menu QR code"></div>
+            <div id="qrCenterLogo" class="qr-center-logo">
+              <div class="qr-center-icon-wrap">
+                <img src="assets/qr-PappelLogo.png" alt="Pappel QR logo">
+                <div id="qrCenterTint" class="qr-center-tint"></div>
+              </div>
+            </div>
+            <div id="qrFallback" class="qr-fallback">Invalid menu URL<br>in stand-config.json</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="poster-footer">
+        <svg class="footer-arch" viewBox="0 0 148 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,14 Q74,0 148,14 L148,14 L0,14 Z" fill="#2a0d06"/>
+          <path d="M0,13.4 Q74,-0.4 148,13.4" fill="none" stroke="#dca83f" stroke-width="0.7"/>
+        </svg>
+        <div class="footer-content">
+          <div class="myresto-wrap">
+            <img id="myRestoLogo" class="myresto-logo" src="assets/myresto-logo.svg" alt="myResto Today logo">
+          </div>
+          <div class="footer-rule"></div>
+          <div class="powered-row">
+            Powered by <strong>iXPOS</strong>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "restaurantName": "YOUR RESTAURANT NAME",
+  "restaurantLocation": "Restaurant location / city",
+  "restaurantPhone": "+91 XXXXX XXXXX",
+  "fssaiNumber": "XXXXXXXXXXXXXX",
+  "menuUrl": "https://pappel.myrestotoday.com/",
+  "restaurantLogo": "assets/restaurant-logo-placeholder.svg",
+  "qrColor": "#2a0d06",
+  "scanText": "SCAN ME FOR MENU"
+}

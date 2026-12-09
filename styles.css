@@ -1,0 +1,356 @@
+* { box-sizing: border-box; }
+:root {
+  --coffee: #2a0d06;
+  --coffee-deep: #1d0702;
+  --gold: #dca83f;
+  --gold-dark: #b88224;
+  --cream: #fff0d0;
+  --light-bg: #fffdf9;
+  --light-bg2: #f8f1e5;
+  --ink-dark: #240f08;
+  --ink-muted: #4e362c;
+}
+
+body {
+  margin: 0;
+  background: #ece7df;
+  color: #251b17;
+  font-family: 'Inter', 'Segoe UI', Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.preview-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 24px;
+}
+
+/* A5 Poster: 148mm x 210mm */
+.poster {
+  position: relative;
+  width: 148mm;
+  height: 210mm;
+  flex: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: linear-gradient(180deg, var(--light-bg) 0%, var(--light-bg2) 100%);
+  box-shadow: 0 14px 36px rgba(42, 13, 6, 0.18);
+}
+
+.frame {
+  position: absolute;
+  inset: 3.5mm;
+  border: 0.85mm solid var(--gold);
+  border-radius: 8mm 2mm 8mm 2mm;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Light-theme main body (~88% of poster) */
+.poster-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2.2mm;
+  padding: 8.5mm 12mm 1mm;
+  color: var(--ink-dark);
+}
+
+.poster-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  background-repeat: repeat;
+  background-size: 36mm 36mm;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%238a561a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Cloche --%3E%3Cpath d='M16 32h24M18 32a10 10 0 0 1 20 0M28 20v2'/%3E%3C!-- Coffee cup --%3E%3Cpath d='M76 22h14v9a7 7 0 0 1-14 0v-9zM90 24h3a3 3 0 0 1 0 6h-3M74 34h18M80 16c0 2 2 2 2 4M86 16c0 2 2 2 2 4'/%3E%3C!-- Fork and spoon --%3E%3Cpath d='M25 76v18M22 76v5a3 3 0 0 0 6 0v-5M25 76v5M38 76c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5zM38 86v8'/%3E%3C!-- Botanical leaf --%3E%3Cpath d='M78 92c0-10 8-16 16-16 0 8-6 16-16 16zM78 92l10-10'/%3E%3C!-- Subtle star accents --%3E%3Ccircle cx='58' cy='58' r='1.5'/%3E%3Ccircle cx='12' cy='58' r='1'/%3E%3Ccircle cx='106' cy='56' r='1'/%3E%3C/svg%3E");
+}
+
+.poster-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pappel-brand {
+  height: 11mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pappel-logo {
+  max-width: 38mm;
+  max-height: 10.5mm;
+  width: auto;
+  object-fit: contain;
+}
+
+.restaurant-logo-box {
+  width: 26mm;
+  height: 26mm;
+  border: 0.9mm solid var(--gold);
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(42, 13, 6, 0.1);
+}
+
+.restaurant-logo-box img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+}
+
+.poster h2 {
+  margin: 0;
+  font-size: 20pt;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+  color: var(--ink-dark);
+}
+
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5mm;
+  color: var(--gold-dark);
+  margin: 0.5mm 0;
+}
+
+.ornament span {
+  width: 26mm;
+  border-top: 0.4mm solid var(--gold);
+}
+
+.ornament b {
+  font-size: 11pt;
+  line-height: 1;
+}
+
+.restaurant-details {
+  font-size: 9.5pt;
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+#previewLocation {
+  font-weight: 600;
+  color: #362017;
+}
+
+.scan-ribbon {
+  width: 86%;
+  margin-top: 1.5mm;
+  padding: 2.3mm 4mm;
+  background: linear-gradient(90deg, #c98b29, #f3c66a, #c98b29);
+  color: #2a0d06;
+  font-size: 14.5pt;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  clip-path: polygon(0 0, 100% 0, 97.5% 50%, 100% 100%, 0 100%, 2.5% 50%);
+  box-shadow: 0 3px 10px rgba(184, 130, 36, 0.22);
+}
+
+.qr-area {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2mm;
+}
+
+.qr-frame {
+  position: relative;
+  width: 58mm;
+  height: 58mm;
+  border: 1.1mm solid var(--gold);
+  border-radius: 4.5mm;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.6mm;
+  box-shadow: 0 6px 20px rgba(42, 13, 6, 0.12);
+}
+
+#qrcode {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#qrcode img,
+#qrcode canvas {
+  width: 100% !important;
+  height: 100% !important;
+  image-rendering: pixelated;
+}
+
+.qr-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 13mm;
+  height: 13mm;
+  padding: 1.4mm;
+  background: #fff;
+  border-radius: 2.5mm;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 0 0 0.5mm #fff, 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.qr-center-icon-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 1mm;
+}
+
+.qr-center-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: grayscale(100%) contrast(1000%);
+}
+
+.qr-center-tint {
+  position: absolute;
+  inset: 0;
+  background-color: #2a0d06;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.qr-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a3a31;
+  font-size: 9.5pt;
+  line-height: 1.4;
+}
+
+/* Dark-theme curved footer (raised ~2cm, with >=1cm bottom clearance) */
+.poster-footer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-arch {
+  display: block;
+  width: 100%;
+  height: 10mm;
+  margin-bottom: -0.3mm;
+}
+
+.footer-content {
+  background: linear-gradient(180deg, var(--coffee) 0%, var(--coffee-deep) 100%);
+  padding: 2mm 10mm 14mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4mm;
+  color: var(--cream);
+}
+
+.powered-row {
+  text-align: center;
+  font-size: 9.5pt;
+  font-weight: 400;
+  color: #f7e6c8;
+  line-height: 1.4;
+}
+
+.powered-row strong {
+  font-size: inherit;
+  font-weight: 700;
+  color: #f7e6c8;
+}
+
+.footer-rule {
+  width: 48mm;
+  margin: 0 auto;
+  border-top: 0.35mm solid rgba(220, 168, 63, 0.55);
+}
+
+.myresto-wrap {
+  height: 15mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.myresto-logo {
+  height: 14.5mm;
+  width: auto;
+  max-width: 62mm;
+  object-fit: contain;
+}
+
+@media (max-width: 620px) {
+  .preview-wrap {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12px;
+  }
+}
+
+@page {
+  size: A5 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .preview-wrap {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .poster,
+  .poster * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .poster {
+    width: 148mm;
+    height: 210mm;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
