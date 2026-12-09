@@ -6,5 +6,19 @@
   "menuUrl": "https://pappel.myrestotoday.com/",
   "restaurantLogo": "assets/restaurant-logo-placeholder.svg",
   "qrColor": "#2a0d06",
-  "scanText": "SCAN ME FOR MENU"
+  "scanText": "SCAN ME FOR MENU",
+  "tables": [
+    {
+      "diningArea": "AC Dining",
+      "tableName": "Table 01",
+      "capacity": 4,
+      "menuUrl": "https://pappel.myrestotoday.com/?table=1"
+    },
+    {
+      "diningArea": "Rooftop",
+      "tableName": "Table 02",
+      "capacity": 6,
+      "menuUrl": "https://pappel.myrestotoday.com/?table=2"
+    }
+  ]
 }

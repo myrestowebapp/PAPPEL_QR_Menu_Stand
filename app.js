@@ -1,5 +1,3 @@
-const $ = (id) => document.getElementById(id);
-
 const DEFAULT_CONFIG = {
   restaurantName: "YOUR RESTAURANT NAME",
   restaurantLocation: "Restaurant location / city",
@@ -8,14 +6,33 @@ const DEFAULT_CONFIG = {
   menuUrl: "https://pappel.myrestotoday.com/",
   restaurantLogo: "assets/restaurant-logo-placeholder.svg",
   qrColor: "#2a0d06",
-  scanText: "SCAN ME FOR MENU"
+  scanText: "SCAN ME FOR MENU",
+  tables: [
+    {
+      diningArea: "AC Dining",
+      tableName: "Table 01",
+      capacity: 4,
+      menuUrl: "https://pappel.myrestotoday.com/?table=1"
+    }
+  ]
 };
 
-function renderQr(url, color) {
-  const qr = $("qrcode");
-  const fallback = $("qrFallback");
-  const centerLogo = $("qrCenterLogo");
-  const centerTint = $("qrCenterTint");
+function formatCapacity(capacity) {
+  if (capacity === undefined || capacity === null) return "";
+  const text = String(capacity).trim();
+  if (!text) return "";
+  if (/^\d+$/.test(text)) {
+    const num = Number(text);
+    return `${num} ${num === 1 ? "Seat" : "Seats"}`;
+  }
+  return text;
+}
+
+function renderQr(posterEl, url, color) {
+  const qr = posterEl.querySelector('[data-role="qrcode"]');
+  const fallback = posterEl.querySelector('[data-role="qrFallback"]');
+  const centerLogo = posterEl.querySelector('[data-role="qrCenterLogo"]');
+  const centerTint = posterEl.querySelector('[data-role="qrCenterTint"]');
 
   if (centerTint) centerTint.style.backgroundColor = color;
   qr.innerHTML = "";
@@ -52,8 +69,11 @@ function renderQr(url, color) {
   }
 }
 
-function applyConfig(rawConfig) {
-  const cfg = { ...DEFAULT_CONFIG, ...rawConfig };
+function createStandElement(template, cfg, table) {
+  const fragment = template.content.cloneNode(true);
+  const poster = fragment.querySelector(".poster");
+  const get = (role) => poster.querySelector(`[data-role="${role}"]`);
+
   const name = (cfg.restaurantName || "").trim() || DEFAULT_CONFIG.restaurantName;
   const location = (cfg.restaurantLocation || "").trim();
   const phone = (cfg.restaurantPhone || "").trim();
@@ -61,28 +81,82 @@ function applyConfig(rawConfig) {
   const scanText = (cfg.scanText || "").trim() || DEFAULT_CONFIG.scanText;
   const qrColor = (cfg.qrColor || "").trim() || DEFAULT_CONFIG.qrColor;
 
-  $("previewName").textContent = name;
-  $("previewLocation").textContent = location;
-  $("previewPhone").textContent = phone ? "Phone: " + phone : "";
-  $("previewFssai").textContent = fssai ? "FSSAI Lic. No.: " + fssai : "";
-  $("scanRibbon").textContent = scanText;
+  const locationEl = get("previewLocation");
+  locationEl.classList.add("location-line");
+  get("previewName").textContent = name;
+  locationEl.textContent = location;
+  get("previewPhone").textContent = phone ? "Phone: " + phone : "";
+  get("previewFssai").textContent = fssai ? "FSSAI Lic. No.: " + fssai : "";
+  get("scanRibbon").textContent = scanText;
 
-  if (cfg.restaurantLogo) $("restaurantLogo").src = cfg.restaurantLogo;
-  if (cfg.pappelLogo) $("pappelLogo").src = cfg.pappelLogo;
-  if (cfg.myRestoLogo) $("myRestoLogo").src = cfg.myRestoLogo;
+  if (cfg.restaurantLogo) get("restaurantLogo").src = cfg.restaurantLogo;
+  if (cfg.pappelLogo) get("pappelLogo").src = cfg.pappelLogo;
+  if (cfg.myRestoLogo) get("myRestoLogo").src = cfg.myRestoLogo;
 
-  renderQr((cfg.menuUrl || "").trim(), qrColor);
+  const diningArea = (table.diningArea || "").trim();
+  const tableName = (table.tableName || "").trim();
+  const capacityText = formatCapacity(table.capacity);
+
+  const badge = get("tableBadge");
+  const areaEl = get("previewDiningArea");
+  const tableEl = get("previewTableName");
+  const capEl = get("previewCapacity");
+  const sep1 = get("tableSep1");
+  const sep2 = get("tableSep2");
+
+  const parts = [
+    { el: areaEl, val: diningArea },
+    { el: tableEl, val: tableName },
+    { el: capEl, val: capacityText }
+  ];
+
+  const visibleCount = parts.filter((p) => Boolean(p.val)).length;
+  if (visibleCount === 0) {
+    badge.style.display = "none";
+  } else {
+    badge.style.display = "inline-flex";
+    parts.forEach((p) => {
+      p.el.textContent = p.val;
+      p.el.style.display = p.val ? "inline" : "none";
+    });
+    sep1.style.display = diningArea && (tableName || capacityText) ? "inline" : "none";
+    sep2.style.display = tableName && capacityText ? "inline" : "none";
+  }
+
+  const tableUrl = (table.menuUrl || cfg.menuUrl || "").trim();
+  renderQr(poster, tableUrl, qrColor);
+  return fragment;
 }
 
-async function initStand() {
+function renderAllStands(rawConfig) {
+  const cfg = { ...DEFAULT_CONFIG, ...rawConfig };
+  const container = document.getElementById("standsContainer");
+  const template = document.getElementById("posterTemplate");
+  container.innerHTML = "";
+
+  const tables = Array.isArray(cfg.tables) && cfg.tables.length > 0
+    ? cfg.tables
+    : [{
+        diningArea: cfg.diningArea || "",
+        tableName: cfg.tableName || "",
+        capacity: cfg.capacity || "",
+        menuUrl: cfg.menuUrl || ""
+      }];
+
+  tables.forEach((table) => {
+    container.appendChild(createStandElement(template, cfg, table));
+  });
+}
+
+async function initStands() {
   try {
     const response = await fetch("stand-config.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Failed to load stand-config.json");
     const data = await response.json();
-    applyConfig(data);
+    renderAllStands(data);
   } catch {
-    applyConfig(DEFAULT_CONFIG);
+    renderAllStands(DEFAULT_CONFIG);
   }
 }
 
-window.addEventListener("load", initStand);
+window.addEventListener("load", initStands);

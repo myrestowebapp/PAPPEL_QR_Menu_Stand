@@ -22,10 +22,11 @@ body {
 .preview-wrap {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 28px;
   overflow: auto;
-  padding: 24px;
+  padding: 28px 20px;
 }
 
 /* A5 Poster: 148mm x 210mm */
@@ -150,7 +151,7 @@ body {
   color: var(--ink-muted);
 }
 
-#previewLocation {
+.location-line {
   font-weight: 600;
   color: #362017;
 }
@@ -172,26 +173,60 @@ body {
   flex: 1;
   width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-top: 2mm;
+  gap: 2.8mm;
+  padding-top: 1.5mm;
 }
 
 .qr-frame {
   position: relative;
-  width: 58mm;
-  height: 58mm;
+  width: 55mm;
+  height: 55mm;
   border: 1.1mm solid var(--gold);
   border-radius: 4.5mm;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.6mm;
+  padding: 2.5mm;
   box-shadow: 0 6px 20px rgba(42, 13, 6, 0.12);
 }
 
-#qrcode {
+.table-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2mm;
+  padding: 1.4mm 4.5mm;
+  border-radius: 999px;
+  background: #fff;
+  border: 0.45mm solid var(--gold);
+  color: var(--ink-dark);
+  font-size: 9.5pt;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  box-shadow: 0 2px 8px rgba(42, 13, 6, 0.08);
+}
+
+.table-badge strong {
+  font-weight: 700;
+  color: var(--coffee);
+}
+
+.table-sep {
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+.table-capacity {
+  font-size: 8.5pt;
+  font-weight: 500;
+  color: #6b4c3b;
+}
+
+.qrcode-box {
   width: 100%;
   height: 100%;
   display: flex;
@@ -199,8 +234,8 @@ body {
   justify-content: center;
 }
 
-#qrcode img,
-#qrcode canvas {
+.qrcode-box img,
+.qrcode-box canvas {
   width: 100% !important;
   height: 100% !important;
   image-rendering: pixelated;
@@ -352,5 +387,11 @@ body {
     box-shadow: none;
     break-inside: avoid;
     page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+  .poster:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }
